@@ -24,5 +24,7 @@ embeddings = HuggingFaceEmbeddings(
     model_kwargs={"device": "cpu"},
     encode_kwargs={"normalize_embeddings": True},
 )
-FAISS.from_documents(chunks, embeddings).save_local("faiss_index")
+index_path = Path(os.getenv("FAISS_INDEX_PATH", "faiss_index"))
+index_path.parent.mkdir(parents=True, exist_ok=True)
+FAISS.from_documents(chunks, embeddings).save_local(str(index_path))
 print(f"Built FAISS index with {len(chunks)} chunks from {len(pdfs)} policy PDFs")

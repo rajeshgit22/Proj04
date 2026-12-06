@@ -11,6 +11,14 @@ Dockerized retrieval-augmented Q&A over the four AuroraStay policy PDFs. The bac
 
 The first backend build downloads the embedding model and creates the vector index, so it can take a while and needs network access. The finished image includes the index. Keep `.env` private and do not upload API keys to GitHub.
 
+## Run in GitHub Codespaces
+
+This repository includes a Codespaces development container. Before creating a Codespace, add a Codespaces secret named `OPENAI_API_KEY` and grant it access to this repository. For an OpenAI-compatible provider, you can also add `OPENAI_API_BASE`.
+
+Then open [the Codespace creation page](https://codespaces.new/rajeshgit22/Proj04) and create a Codespace from `main`. The first setup installs the dependencies, downloads the embedding model, and builds the policy index. After setup, the API starts on port 7860 and the Streamlit app starts on port 8501. Open the forwarded **AuroraStay web app** port to use the UI.
+
+Forwarded ports are private by default. Keep port 7860 private; the UI calls the backend inside the Codespace. If you want other people to access the UI, change port 8501 to **Public** in the Ports panel. Anyone with that URL can then open the app.
+
 ## API
 
 - `GET /health` reports status and indexed vector count.
