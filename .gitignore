@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.py[cod]
+.venv/
+.uv-cache/
+.kernel-data/
+.ipython/
+.deepeval/
+.gitconfig.codex
